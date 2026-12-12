@@ -17,6 +17,7 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
     null
   );
   const [securityError, setSecurityError] = useState('');
+  const [blockSecondsLeft, setBlockSecondsLeft] = useState(0);
 
   useEffect(() => {
     if (!isOpen) {
@@ -24,15 +25,35 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
       setDateError('');
       setSelectedOption(null);
       setSecurityError('');
+      setBlockSecondsLeft(0);
     }
   }, [isOpen]);
+
+  // 5-second fake lockout countdown when he picks "My other gfs"
+  useEffect(() => {
+    if (blockSecondsLeft <= 0) return;
+    const timer = window.setTimeout(() => {
+      setBlockSecondsLeft((prev) => prev - 1);
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [blockSecondsLeft]);
 
   const isDateValid = birthDate.trim() === CHIRO_CONFIG.targetBirthDate;
   const isSecurityValid = Boolean(selectedOption?.isCorrect);
   const canEnter = isDateValid && isSecurityValid;
 
+  const handleOptionClick = (opt: GateSecurityOption) => {
+    setSelectedOption(opt);
+    setSecurityError('');
+    if (opt.isBlockTrap) {
+      setBlockSecondsLeft(5);
+    }
+  };
+
   const handleEnter = (e: React.FormEvent) => {
     e.preventDefault();
+    if (blockSecondsLeft > 0) return;
+
     if (!isDateValid) {
       setDateError(CHIRO_CONFIG.gate.birthDateError);
       return;
@@ -44,11 +65,12 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
     onUnlock();
   };
 
-  const handleQuickUnlock = () => {
+  const handleTestUnlock = () => {
     setBirthDate(CHIRO_CONFIG.targetBirthDate);
     setDateError('');
     setSelectedOption(CHIRO_CONFIG.gate.securityOptions[0]);
     setSecurityError('');
+    setBlockSecondsLeft(0);
     setTimeout(() => {
       onUnlock();
     }, 180);
@@ -58,34 +80,68 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          key="black-entrance-gate"
+          key="yellow-entrance-gate"
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 overflow-y-auto bg-[#000000] text-white"
+          className="fixed inset-0 z-50 overflow-y-auto bg-[#FACC15] text-[#111111]"
         >
+          {/* 5-Second Fake Block Overlay */}
+          <AnimatePresence>
+            {blockSecondsLeft > 0 && (
+              <motion.div
+                key="fake-block-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#000000] px-6 text-center text-white"
+              >
+                <div className="brutal-border w-full max-w-[360px] border-[#FF4D4D] bg-[#111111] p-6 brutal-shadow-yellow">
+                  <span className="inline-block bg-[#FF4D4D] px-3 py-1 font-archivo text-xs uppercase text-white">
+                    🚨 ACCESS BLOCKED 🚨
+                  </span>
+                  <h2 className="font-anton mt-4 text-5xl leading-none text-[#FACC15]">
+                    EXCUSE ME?!
+                  </h2>
+                  <p className="mt-3 text-sm font-extrabold text-white">
+                    Wrong answer, Chiro. You are temporarily blocked from your own
+                    21st birthday website.
+                  </p>
+                  <div className="mt-5 font-anton text-6xl text-[#FF4D4D]">
+                    {blockSecondsLeft}s
+                  </div>
+                  <p className="mt-1 font-archivo text-[10px] tracking-widest uppercase text-white/70">
+                    RETHINK YOUR CHOICES...
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <div className="mx-auto flex min-h-full w-full max-w-[430px] flex-col justify-between px-5 py-6">
             {/* Top Bar with subtle Quick Unlock */}
             <div className="flex items-center justify-between">
-              <span className="border-2 border-[#FACC15] bg-[#FACC15] px-2.5 py-0.5 font-archivo text-[10px] tracking-wider uppercase text-[#111111]">
+              <span className="border-2 border-[#111111] bg-[#111111] px-2.5 py-0.5 font-archivo text-[10px] tracking-wider uppercase text-[#FFFFFF]">
                 RESTRICTED // 21+
               </span>
               <button
                 type="button"
-                onClick={handleQuickUnlock}
-                className="cursor-pointer text-xs font-bold text-[#FACC15]/80 underline decoration-[#FACC15] decoration-2 underline-offset-4 transition hover:text-[#FACC15]"
+                onClick={handleTestUnlock}
+                className="cursor-pointer text-xs font-extrabold text-[#111111] underline decoration-[#111111] decoration-2 underline-offset-4 transition hover:text-[#FFFFFF]"
               >
                 {CHIRO_CONFIG.gate.quickUnlockLabel}
               </button>
             </div>
 
-            {/* Massive Ultra-Bold Headline */}
+            {/* Massive Ultra-Bold Black & White Display Headline */}
             <div className="my-5">
-              <h1 className="font-anton text-[62px] leading-[0.9] tracking-tight text-white">
+              <h1 className="font-anton text-[62px] leading-[0.9] tracking-tight text-[#111111]">
                 STOP.{' '}
-                <span className="block text-[#FACC15]">21+ ONLY.</span>
+                <span className="block text-[#FFFFFF] drop-shadow-[3px_3px_0px_#111111]">
+                  21+ ONLY.
+                </span>
               </h1>
-              <p className="mt-3 border-l-4 border-[#FACC15] pl-3 text-sm font-extrabold tracking-wide uppercase text-white/90">
+              <p className="mt-3 border-l-4 border-[#111111] pl-3 text-sm font-extrabold tracking-wide uppercase text-[#111111]">
                 {CHIRO_CONFIG.gate.subtext}
               </p>
             </div>
@@ -93,7 +149,7 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
             {/* Fast 2-Step Check Form */}
             <form onSubmit={handleEnter} className="space-y-4 pb-2">
               {/* Step 01: Birthdate */}
-              <div className="border-2 border-[#FFFBEB] bg-[#111111] p-4 brutal-shadow-yellow">
+              <div className="brutal-border bg-[#111111] p-4 text-white brutal-shadow-cream">
                 <label
                   htmlFor="gate-birthdate"
                   className="block font-archivo text-[11px] tracking-wider uppercase text-[#FACC15]"
@@ -108,7 +164,7 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
                     setBirthDate(e.target.value);
                     setDateError('');
                   }}
-                  className="mt-2 w-full border-2 border-[#111111] bg-[#FFFBEB] px-3 py-2.5 text-sm font-extrabold text-[#111111] outline-none focus:border-[#FACC15]"
+                  className="mt-2 w-full border-2 border-[#FFFBEB] bg-[#FFFFFF] px-3 py-2.5 text-sm font-extrabold text-[#111111] outline-none focus:border-[#FACC15]"
                 />
                 {dateError && (
                   <p className="mt-2 text-xs font-extrabold text-[#FF4D4D]">
@@ -118,7 +174,7 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
               </div>
 
               {/* Step 02: Favorite Person */}
-              <div className="border-2 border-[#FFFBEB] bg-[#111111] p-4 brutal-shadow-cream">
+              <div className="brutal-border bg-[#111111] p-4 text-white brutal-shadow-cream">
                 <span className="block font-archivo text-[11px] tracking-wider uppercase text-[#FACC15]">
                   {CHIRO_CONFIG.gate.securityLabel}
                 </span>
@@ -133,16 +189,13 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
                       <button
                         key={opt.id}
                         type="button"
-                        onClick={() => {
-                          setSelectedOption(opt);
-                          setSecurityError('');
-                        }}
+                        onClick={() => handleOptionClick(opt)}
                         className={`w-full cursor-pointer border-2 px-3.5 py-2.5 text-left text-xs font-extrabold transition-all active:translate-y-[1px] ${
                           isPicked
                             ? opt.isCorrect
                               ? 'border-[#111111] bg-[#FACC15] text-[#111111]'
-                              : 'border-[#FF4D4D] bg-[#FF4D4D] text-[#111111]'
-                            : 'border-white/30 bg-black text-white hover:border-[#FACC15]'
+                              : 'border-[#FF4D4D] bg-[#FF4D4D] text-[#FFFFFF]'
+                            : 'border-white/35 bg-black text-white hover:border-[#FACC15]'
                         }`}
                       >
                         {opt.label}
@@ -170,10 +223,10 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
               {/* Bold Tactile Enter Button */}
               <button
                 type="submit"
-                className={`w-full cursor-pointer border-2 border-[#111111] py-4 font-archivo text-base tracking-wide uppercase transition-all active:translate-x-[2px] active:translate-y-[2px] ${
+                className={`brutal-border w-full cursor-pointer py-4 font-archivo text-base tracking-wide uppercase transition-all active:translate-x-[2px] active:translate-y-[2px] ${
                   canEnter
-                    ? 'bg-[#FACC15] text-[#111111] brutal-shadow-cream hover:bg-[#FDE047]'
-                    : 'bg-[#FFFBEB] text-[#111111] brutal-shadow-yellow hover:bg-[#FACC15]'
+                    ? 'bg-[#FFFFFF] text-[#111111] brutal-shadow hover:bg-[#111111] hover:text-[#FFFFFF]'
+                    : 'bg-[#111111] text-[#FFFFFF] brutal-shadow-cream hover:bg-[#FFFFFF] hover:text-[#111111]'
                 }`}
               >
                 {CHIRO_CONFIG.gate.enterButtonText}

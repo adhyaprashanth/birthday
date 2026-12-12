@@ -136,24 +136,24 @@ export const MostWantedPoster: React.FC<MostWantedPosterProps> = ({
   const [imgError, setImgError] = useState(false);
 
   return (
-    <section className="relative z-10 w-full border-b-[2.5px] border-[#111111] bg-[#FACC15] text-[#111111]">
+    <section className="relative z-10 w-full border-b-[2.5px] border-[#111111] bg-[#000000] text-[#111111]">
       <div className="mx-auto flex w-full max-w-[430px] flex-col px-4 py-6">
         {/* Top Bar */}
         <div className="mb-4 flex items-center justify-between">
-          <span className="brutal-border bg-[#FFFBEB] px-2.5 py-1 font-archivo text-[10px] tracking-wider uppercase text-[#111111] brutal-shadow-sm">
+          <span className="brutal-border bg-[#FFFBEB] px-2.5 py-1 font-archivo text-[10px] tracking-wider uppercase text-[#111111] brutal-shadow-yellow">
             {CHIRO_CONFIG.mugshot.eyebrow}
           </span>
           <button
             type="button"
             onClick={onReplayGate}
-            className="brutal-border cursor-pointer bg-[#111111] px-2.5 py-1 font-archivo text-[10px] uppercase text-[#FACC15] transition hover:bg-[#FFFBEB] hover:text-[#111111]"
+            className="cursor-pointer border-[2.5px] border-[#FACC15] bg-[#FACC15] px-2.5 py-1 font-archivo text-[10px] uppercase text-[#111111] transition hover:bg-[#FFFBEB]"
           >
             LOCK GATE
           </button>
         </div>
 
         {/* Cream / Newsprint MOST WANTED Poster Card */}
-        <div className="brutal-border relative bg-[#FFFBEB] p-4 brutal-shadow">
+        <div className="brutal-border relative bg-[#FFFBEB] p-4 brutal-shadow-yellow">
           {/* Poster Header */}
           <div className="border-b-[2.5px] border-[#111111] pb-2 text-center">
             <h2 className="font-anton text-[54px] leading-[0.88] tracking-tight text-[#111111]">

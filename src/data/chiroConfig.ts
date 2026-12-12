@@ -27,6 +27,7 @@ export interface GateSecurityOption {
   id: string;
   label: string;
   isCorrect: boolean;
+  isBlockTrap?: boolean;
   response: string;
 }
 
@@ -56,9 +57,9 @@ export interface ChampagneBottle {
 export const CHIRO_CONFIG = {
   fullName: 'Chirag',
   nickname: 'Chiro',
-  targetBirthDate: '2005-12-10', // YYYY-MM-DD for turning 21
+  targetBirthDate: '2005-12-12', // YYYY-MM-DD (12/12/2005) for turning 21
 
-  // SECTION 1: Pitch-Black 21+ Entrance Gate (#000000)
+  // SECTION 1: Electric-Yellow 21+ Entrance Gate (#FACC15)
   gate: {
     quickUnlockLabel: 'Quick Unlock',
     headline: 'STOP. 21+ ONLY.',
@@ -70,21 +71,22 @@ export const CHIRO_CONFIG = {
     securityOptions: [
       {
         id: 'fav-1',
-        label: 'Obviously you (the one who built this)',
+        label: 'Obviously Dhado',
         isCorrect: true,
         response: '100% CORRECT. VIP CLEARANCE GRANTED.',
       },
       {
         id: 'fav-2',
         label: 'Me, myself & I (it’s my 21st!)',
-        isCorrect: true,
-        response: 'BIRTHDAY IMMUNITY ACCEPTED. LET’S GO.',
+        isCorrect: false,
+        response: 'Try again!',
       },
       {
         id: 'fav-3',
-        label: 'Whoever is pouring the drinks',
+        label: 'My other gfs',
         isCorrect: false,
-        response: 'NICE TRY, CHIRO. PICK AGAIN!',
+        isBlockTrap: true,
+        response: 'EXCUSE ME?! BLOCKED FOR 5 SECONDS!',
       },
     ] as GateSecurityOption[],
     enterButtonText: 'ENTER →',
