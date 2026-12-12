@@ -152,9 +152,6 @@ export const ReasonsSection: React.FC = () => {
           <h2 className="font-anton mt-3 text-[40px] leading-[0.94] tracking-tight text-[#111111]">
             {CHIRO_CONFIG.reasonsSection.title}
           </h2>
-          <p className="mt-2 text-xs font-bold leading-relaxed text-[#111111]/85">
-            {CHIRO_CONFIG.reasonsSection.subtitle}
-          </p>
         </div>
 
         {/* 2-Column Masonry Collage of 21 3D Flip Cards */}

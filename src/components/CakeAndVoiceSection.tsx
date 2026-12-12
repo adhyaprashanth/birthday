@@ -260,9 +260,6 @@ export const CakeAndVoiceSection: React.FC = () => {
           <h3 className="font-anton text-3xl leading-none text-[#111111]">
             {CHIRO_CONFIG.voiceAndCake.cakeTitle}
           </h3>
-          <p className="mt-1.5 text-xs font-bold text-[#111111]/80">
-            {CHIRO_CONFIG.voiceAndCake.cakeSubtitle}
-          </p>
 
           {/* Pop-Art "21" Birthday Cake Illustration */}
           <div className="relative mx-auto mt-6 flex w-[230px] flex-col items-center">

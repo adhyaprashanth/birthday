@@ -305,9 +305,6 @@ export const ChampagneBar: React.FC<ChampagneBarProps> = ({
             <h2 className="font-anton mt-3 text-[40px] leading-[0.94] tracking-tight text-[#111111]">
               {CHIRO_CONFIG.bar.title}
             </h2>
-            <p className="mt-2 text-xs font-bold leading-relaxed text-[#111111]/85">
-              {CHIRO_CONFIG.bar.subtitle}
-            </p>
           </div>
 
           {/* Illustrated Wooden & Brass Bar Counter Shelf */}

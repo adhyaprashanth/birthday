@@ -212,23 +212,13 @@ export const MostWantedPoster: React.FC<MostWantedPosterProps> = ({
             </p>
           </div>
 
-          {/* Playful Rap Sheet */}
-          <div className="mt-4 border-t-[2.5px] border-[#111111] pt-3">
-            <p className="font-archivo text-[10px] tracking-wider uppercase text-[#111111]">
-              {CHIRO_CONFIG.mugshot.rapSheetTitle}
-            </p>
-            <ul className="mt-2 space-y-1.5">
-              {CHIRO_CONFIG.mugshot.charges.map((charge) => (
-                <li
-                  key={charge}
-                  className="text-xs font-extrabold leading-snug text-[#111111]"
-                >
-                  {charge}
-                </li>
-              ))}
-            </ul>
+          {/* Last Seen + Reward */}
+          <div className="mt-4 border-t-[2.5px] border-[#111111] pt-3 space-y-2.5">
+            <div className="brutal-border bg-[#FFFBEB] px-3 py-2 text-center font-archivo text-[11px] tracking-wide uppercase text-[#111111]">
+              {CHIRO_CONFIG.mugshot.lastSeenLabel}
+            </div>
 
-            <div className="brutal-border mt-3.5 bg-[#FACC15] px-3 py-1.5 text-center font-archivo text-[10px] tracking-wider uppercase text-[#111111]">
+            <div className="brutal-border bg-[#FACC15] px-3 py-2 text-center font-archivo text-[11px] tracking-wider uppercase text-[#111111]">
               {CHIRO_CONFIG.mugshot.rewardTag}
             </div>
           </div>

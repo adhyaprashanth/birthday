@@ -97,14 +97,8 @@ export const CHIRO_CONFIG = {
     photoPath: '/chiro.png',
     chargeStamp: 'WANTED: FOR BEING AN ABSOLUTE CUTIE',
     subjectId: 'SUBJECT: CHIRO • AGE: 21',
-    rapSheetTitle: 'OFFICIAL RAP SHEET // CHARGES:',
-    charges: [
-      '01. Stealing hearts & hoodies without a permit',
-      '02. Excessive cuteness & undefeated smile',
-      '03. Illegal levels of charm at 2 AM',
-      '04. Officially turning 21 and looking this good',
-    ],
-    rewardTag: 'REWARD: UNLIMITED BIRTHDAY HUGS',
+    lastSeenLabel: 'LAST SEEN: ON HIS HONDA CB 350 RS',
+    rewardTag: 'REWARD: UNLIMITED BIRTHDAY KISSES',
     scrollPrompt: 'NEXT: 21 REASONS ↓',
   },
 

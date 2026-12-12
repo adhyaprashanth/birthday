@@ -3,7 +3,7 @@ import { ExternalLink, Music } from 'lucide-react';
 import { CHIRO_CONFIG } from '../data/chiroConfig';
 
 export const SpotifySection: React.FC = () => {
-  const { eyebrow, title, note, playlistId, openInSpotifyLabel, scrollPrompt } =
+  const { eyebrow, title, playlistId, openInSpotifyLabel, scrollPrompt } =
     CHIRO_CONFIG.spotify;
 
   const embedUrl = `https://open.spotify.com/embed/playlist/${playlistId}?utm_source=generator`;
@@ -27,9 +27,6 @@ export const SpotifySection: React.FC = () => {
           <h2 className="font-anton mt-3 text-[38px] leading-[0.94] tracking-tight text-[#111111]">
             {title}
           </h2>
-          <p className="mt-2 text-xs font-bold leading-relaxed text-[#111111]/85">
-            {note}
-          </p>
         </div>
 
         {/* Embedded Spotify Playlist */}
