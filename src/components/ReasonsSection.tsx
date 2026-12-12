@@ -35,7 +35,9 @@ const ReasonCard: React.FC<{
     }
   };
 
-  const heightClass = ASPECT_HEIGHT_CLASS[detectedAspect];
+  const heightClass = card.fullImage
+    ? 'h-[370px]'
+    : ASPECT_HEIGHT_CLASS[detectedAspect];
 
   return (
     <button
@@ -87,7 +89,9 @@ const ReasonCard: React.FC<{
               alt={`Reason ${card.number}`}
               onLoad={handleImageLoad}
               onError={() => setImgError(true)}
-              className="h-full w-full object-cover object-top"
+              className={`h-full w-full ${
+                card.fullImage ? 'object-contain bg-[#111111]' : 'object-cover object-top'
+              }`}
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-[#1E3A8A] pb-10 text-[#FFFBEB]/80">

@@ -36,6 +36,7 @@ export interface ReasonCardItem {
   image: string;
   reason: string;
   aspect: 'portrait' | 'landscape' | 'square' | 'tall';
+  fullImage?: boolean;
 }
 
 export interface ChampagneBottle {
@@ -122,7 +123,7 @@ export const CHIRO_CONFIG = {
       { id: 'r9', number: '09', image: '/reasons/09.jpg', reason: 'The way you light up every room.', aspect: 'tall' },
       { id: 'r10', number: '10', image: '/reasons/10.jpg', reason: 'How you always remember the little details.', aspect: 'landscape' },
       { id: 'r11', number: '11', image: '/reasons/11.jpg', reason: 'Your hugs that fix literally everything.', aspect: 'portrait' },
-      { id: 'r12', number: '12', image: '/reasons/12.jpg', reason: 'How you hype me up when I need it most.', aspect: 'square' },
+      { id: 'r12', number: '12', image: '/reasons/12.jpg', reason: 'How you hype me up when I need it most.', aspect: 'tall', fullImage: true },
       { id: 'r13', number: '13', image: '/reasons/13.jpg', reason: "You're the coolest baby.", aspect: 'tall' },
       { id: 'r14', number: '14', image: '/reasons/14.jpg', reason: 'Certified hottest gym boi.', aspect: 'tall' },
       { id: 'r15', number: '15', image: '/reasons/15.jpg', reason: 'Your patience when I’m being a fighter.', aspect: 'portrait' },
