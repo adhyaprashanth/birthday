@@ -146,7 +146,7 @@ export const CHIRO_CONFIG = {
     eyebrow: 'CHAPTER 03 // SOUNDTRACK',
     title: 'SONGS THAT REMIND ME OF YOU',
     note: 'Press play on our 21st birthday soundtrack—every track has a story.',
-    playlistId: '37i9dQZF1DXcBWIGoYBM5M', // <-- Paste your Spotify playlist ID here!
+    playlistId: '67y8Eh7Pc1DpIK8UMi4atc',
     openInSpotifyLabel: 'Open in Spotify ↗',
     scrollPrompt: 'NEXT: A LETTER FOR YOU ↓',
   },
