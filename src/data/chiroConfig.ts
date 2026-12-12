@@ -137,7 +137,7 @@ export const CHIRO_CONFIG = {
       { id: 'r18', number: '18', image: '/reasons/18.jpg', reason: 'How genuinely thoughtful you always are.', aspect: 'portrait' },
       { id: 'r19', number: '19', image: '/reasons/19.jpg', reason: 'Making me smile even when I’m sad.', aspect: 'landscape' },
       { id: 'r20', number: '20', image: '/reasons/20.jpg', reason: 'Being my favorite person to celebrate life with.', aspect: 'landscape' },
-      { id: 'r21', number: '21', image: '/reasons/21.jpg', reason: 'Just being 100% you—happy 21st, Chiro!', aspect: 'portrait' },
+      { id: 'r21', number: '21', image: '/reasons/21.jpg', reason: "I don't need just 21 reasons—I can go on and on and on.", aspect: 'portrait' },
     ] as ReasonCardItem[],
   },
 
