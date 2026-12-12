@@ -119,7 +119,7 @@ export const CHIRO_CONFIG = {
       { id: 'r6', number: '06', image: '/reasons/06.jpg', reason: 'How effortless it feels just hanging out with you.', aspect: 'landscape' },
       { id: 'r7', number: '07', image: '/reasons/07.jpg', reason: 'My forever eating partner 🌯', aspect: 'portrait' },
       { id: 'r8', number: '08', image: '/reasons/08.jpg', reason: 'How you make even boring errands fun.', aspect: 'square' },
-      { id: 'r9', number: '09', image: '/reasons/09.jpg', reason: 'Your confidence & the way you own every room.', aspect: 'tall' },
+      { id: 'r9', number: '09', image: '/reasons/09.jpg', reason: 'The way you light up every room.', aspect: 'tall' },
       { id: 'r10', number: '10', image: '/reasons/10.jpg', reason: 'How you always remember the little details.', aspect: 'landscape' },
       { id: 'r11', number: '11', image: '/reasons/11.jpg', reason: 'Your hugs that fix literally everything.', aspect: 'portrait' },
       { id: 'r12', number: '12', image: '/reasons/12.jpg', reason: 'How you hype me up when I need it most.', aspect: 'square' },
