@@ -167,7 +167,7 @@ export const MostWantedPoster: React.FC<MostWantedPosterProps> = ({
           {/* Mugshot Photo Frame with Height Line Ruler + Tilted Birthday Hat */}
           <div className="relative mx-auto mt-14 w-[250px]">
             {/* Cute Pinterest Birthday Hat tilted playfully on top */}
-            <div className="pointer-events-none absolute -top-[46px] left-[66px] z-20 -rotate-12">
+            <div className="pointer-events-none absolute -top-[16px] left-[62px] z-20 -rotate-12">
               <PinterestHatSvg />
             </div>
 
@@ -196,7 +196,7 @@ export const MostWantedPoster: React.FC<MostWantedPosterProps> = ({
                     src={CHIRO_CONFIG.mugshot.photoPath}
                     alt={`${CHIRO_CONFIG.fullName} Mugshot`}
                     onError={() => setImgError(true)}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-contain object-bottom"
                   />
                 ) : (
                   <MugshotFallbackSvg />

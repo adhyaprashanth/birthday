@@ -94,7 +94,7 @@ export const CHIRO_CONFIG = {
   mugshot: {
     eyebrow: 'CASE NO. 1210-21 // LEVEL 21',
     posterHeader: 'MOST WANTED',
-    photoPath: '/chiro.jpg', // Drop your photo at public/chiro.jpg
+    photoPath: '/chiro.png', // Cutout mugshot photo in public/chiro.png
     chargeStamp: 'WANTED: FOR BEING AN ABSOLUTE CUTIE',
     subjectId: 'SUBJECT: CHIRAG ("CHIRO") • AGE: 21',
     rapSheetTitle: 'OFFICIAL RAP SHEET // CHARGES:',
