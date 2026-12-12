@@ -152,12 +152,13 @@ export const CHIRO_CONFIG = {
     subtitle: 'Tap the wax-sealed envelope to open your 21st birthday letter.',
     tapToOpenLabel: 'TAP ENVELOPE TO OPEN ✉️',
     foldBackLabel: 'Fold Letter Back',
-    greeting: 'Dear Chiro,',
+    greeting: 'Happy fucking birthdayyyy Chiru,',
     paragraphs: [
-      'Happy 21st Birthday! This is your official letter placeholder—drop in your heartfelt birthday message here whenever you’re ready.',
-      'Thank you for being my favorite person, my safe space, and the best ridah providah around. Here’s to an unforgettable 21st year ahead.',
+      'I love you so much, you have no fucking idea 😭😭😭😭',
+      'Turning 21 is huge, and I hope all your dreams come true and you get everything you’ve ever yearned for in life. You deserve every single win, every late-night laugh, and all the happiness in the world.',
+      'Thank you for being my favorite person, my safe space, and the best part of my every day. No matter where life takes us, I’ll always be right here cheering the loudest for you.',
     ],
-    signOff: 'With all my love,\nDhado ❤️',
+    signOff: 'Yours faithfully,\nDhado',
     scrollPrompt: 'NEXT: MAKE A WISH ↓',
   },
 
