@@ -29,7 +29,7 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
     }
   }, [isOpen]);
 
-  // 5-second fake lockout countdown when he picks "My other gfs"
+  // 10-second fake lockout countdown when he picks "My other gfs"
   useEffect(() => {
     if (blockSecondsLeft <= 0) return;
     const timer = window.setTimeout(() => {
@@ -46,7 +46,7 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
     setSelectedOption(opt);
     setSecurityError('');
     if (opt.isBlockTrap) {
-      setBlockSecondsLeft(5);
+      setBlockSecondsLeft(10);
     }
   };
 
@@ -65,17 +65,6 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
     onUnlock();
   };
 
-  const handleTestUnlock = () => {
-    setBirthDate(CHIRO_CONFIG.targetBirthDate);
-    setDateError('');
-    setSelectedOption(CHIRO_CONFIG.gate.securityOptions[0]);
-    setSecurityError('');
-    setBlockSecondsLeft(0);
-    setTimeout(() => {
-      onUnlock();
-    }, 180);
-  };
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -86,7 +75,7 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
           transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-50 overflow-y-auto bg-[#FACC15] text-[#111111]"
         >
-          {/* 5-Second Fake Block Overlay */}
+          {/* 10-Second Fake Block Overlay */}
           <AnimatePresence>
             {blockSecondsLeft > 0 && (
               <motion.div
@@ -119,18 +108,14 @@ export const BlackEntranceGate: React.FC<BlackEntranceGateProps> = ({
           </AnimatePresence>
 
           <div className="mx-auto flex min-h-full w-full max-w-[430px] flex-col justify-between px-5 py-6">
-            {/* Top Bar with subtle Quick Unlock */}
+            {/* Top Bar (no quick unlock) */}
             <div className="flex items-center justify-between">
               <span className="border-2 border-[#111111] bg-[#111111] px-2.5 py-0.5 font-archivo text-[10px] tracking-wider uppercase text-[#FFFFFF]">
                 RESTRICTED // 21+
               </span>
-              <button
-                type="button"
-                onClick={handleTestUnlock}
-                className="cursor-pointer text-xs font-extrabold text-[#111111] underline decoration-[#111111] decoration-2 underline-offset-4 transition hover:text-[#FFFFFF]"
-              >
-                {CHIRO_CONFIG.gate.quickUnlockLabel}
-              </button>
+              <span className="font-archivo text-[10px] tracking-wider uppercase text-[#111111]">
+                VIP CLEARANCE
+              </span>
             </div>
 
             {/* Massive Ultra-Bold Black & White Display Headline */}

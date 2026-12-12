@@ -3,12 +3,39 @@ import { motion } from 'framer-motion';
 import { Camera, RotateCcw, Sparkles } from 'lucide-react';
 import { CHIRO_CONFIG, type ReasonCardItem } from '../data/chiroConfig';
 
+const ASPECT_HEIGHT_CLASS: Record<ReasonCardItem['aspect'], string> = {
+  portrait: 'h-[215px]',
+  tall: 'h-[255px]',
+  square: 'h-[168px]',
+  landscape: 'h-[132px]',
+};
+
 const ReasonCard: React.FC<{
   card: ReasonCardItem;
   isFlipped: boolean;
   onToggle: () => void;
 }> = ({ card, isFlipped, onToggle }) => {
   const [imgError, setImgError] = useState(false);
+  const [detectedAspect, setDetectedAspect] = useState<ReasonCardItem['aspect']>(
+    card.aspect
+  );
+
+  const handleImageLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const { naturalWidth, naturalHeight } = e.currentTarget;
+    if (!naturalWidth || !naturalHeight) return;
+    const ratio = naturalWidth / naturalHeight;
+    if (ratio > 1.2) {
+      setDetectedAspect('landscape');
+    } else if (ratio < 0.72) {
+      setDetectedAspect('tall');
+    } else if (ratio < 0.92) {
+      setDetectedAspect('portrait');
+    } else {
+      setDetectedAspect('square');
+    }
+  };
+
+  const heightClass = ASPECT_HEIGHT_CLASS[detectedAspect];
 
   return (
     <button
@@ -16,7 +43,7 @@ const ReasonCard: React.FC<{
       onClick={onToggle}
       aria-label={`Reason ${card.number}: ${isFlipped ? card.reason : 'Tap to flip'}`}
       style={{ perspective: '900px' }}
-      className="h-[172px] w-full cursor-pointer text-left focus:outline-none"
+      className={`mb-2.5 block w-full break-inside-avoid cursor-pointer text-left focus:outline-none ${heightClass}`}
     >
       <motion.div
         animate={{ rotateY: isFlipped ? 180 : 0 }}
@@ -27,7 +54,7 @@ const ReasonCard: React.FC<{
         {/* CARD BACK (Face-Down: 01..21) */}
         <div
           style={{ backfaceVisibility: 'hidden' }}
-          className="brutal-border absolute inset-0 flex flex-col items-center justify-between bg-[#111111] p-2.5 text-[#FFFBEB] brutal-shadow-sm"
+          className="brutal-border absolute inset-0 flex flex-col items-center justify-between bg-[#111111] p-3 text-[#FFFBEB] brutal-shadow-sm"
         >
           <div className="flex w-full items-center justify-between">
             <span className="h-2 w-2 rounded-full bg-[#FF4D8D]" />
@@ -38,7 +65,7 @@ const ReasonCard: React.FC<{
             <span className="font-anton text-4xl leading-none text-[#FACC15]">
               {card.number}
             </span>
-            <span className="mt-1.5 border border-[#FFFBEB]/40 px-1.5 py-0.5 font-archivo text-[7.5px] tracking-wider uppercase text-[#FFFBEB]">
+            <span className="mt-1.5 border border-[#FFFBEB]/40 px-1.5 py-0.5 font-archivo text-[8px] tracking-wider uppercase text-[#FFFBEB]">
               TAP TO FLIP
             </span>
           </div>
@@ -46,39 +73,39 @@ const ReasonCard: React.FC<{
           <div className="h-1.5 w-full bg-[#FACC15]" />
         </div>
 
-        {/* CARD FRONT (Flipped: Photo + Reason) */}
+        {/* CARD FRONT (Full-Bleed Photo + Reason Text Overlaid on Top) */}
         <div
           style={{
             backfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',
           }}
-          className="brutal-border absolute inset-0 flex flex-col justify-between overflow-hidden bg-[#FFFBEB] p-1.5 text-[#111111] brutal-shadow-sm"
+          className="brutal-border absolute inset-0 overflow-hidden bg-[#111111] text-[#FFFBEB] brutal-shadow-sm"
         >
-          {/* Photo Slot */}
-          <div className="relative h-[74px] w-full overflow-hidden border-[1.5px] border-[#111111] bg-[#2563EB]/15">
-            {!imgError ? (
-              <img
-                src={card.image}
-                alt={`Reason ${card.number}`}
-                onError={() => setImgError(true)}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-[#FACC15]/30 text-[#111111]">
-                <Camera className="h-4 w-4 text-[#111111]/80" />
-                <span className="mt-0.5 font-archivo text-[7px] uppercase text-[#111111]/80">
-                  PHOTO {card.number}
-                </span>
-              </div>
-            )}
-            <span className="absolute left-1 top-1 border border-[#111111] bg-[#FACC15] px-1 font-archivo text-[7.5px] text-[#111111]">
-              #{card.number}
-            </span>
-          </div>
+          {!imgError ? (
+            <img
+              src={card.image}
+              alt={`Reason ${card.number}`}
+              onLoad={handleImageLoad}
+              onError={() => setImgError(true)}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center bg-[#1E3A8A] pb-10 text-[#FFFBEB]/80">
+              <Camera className="h-5 w-5" />
+              <span className="mt-1 font-archivo text-[8px] uppercase">
+                PHOTO {card.number}
+              </span>
+            </div>
+          )}
 
-          {/* Reason Text */}
-          <div className="flex flex-1 items-center px-0.5 pt-1">
-            <p className="line-clamp-4 text-[9.5px] leading-[1.22] font-extrabold text-[#111111]">
+          {/* Number Badge */}
+          <span className="absolute left-2 top-2 z-10 border-[1.5px] border-[#111111] bg-[#FACC15] px-1.5 py-0.5 font-archivo text-[8.5px] text-[#111111]">
+            #{card.number}
+          </span>
+
+          {/* Dark Gradient Scrim + Reason Text Overlaid on Top of Photo */}
+          <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/95 via-black/70 to-transparent px-2.5 pb-2.5 pt-8">
+            <p className="text-[11px] leading-[1.25] font-extrabold text-[#FFFBEB] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
               {card.reason}
             </p>
           </div>
@@ -109,7 +136,7 @@ export const ReasonsSection: React.FC = () => {
   return (
     <section
       id="reasons-section"
-      className="relative z-10 w-full border-b-[2.5px] border-[#111111] bg-[#2563EB] text-[#111111]"
+      className="relative z-10 w-full border-b-[2.5px] border-[#111111] bg-[#0F2557] text-[#111111]"
     >
       <div className="mx-auto flex w-full max-w-[430px] flex-col px-4 py-8">
         {/* Header Card */}
@@ -130,8 +157,8 @@ export const ReasonsSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 3-Column Mobile Grid of 21 3D Flip Cards */}
-        <div className="mt-5 grid grid-cols-3 gap-2.5">
+        {/* 2-Column Masonry Collage of 21 3D Flip Cards */}
+        <div className="mt-5 columns-2 gap-2.5">
           {cards.map((card) => (
             <ReasonCard
               key={card.id}
@@ -143,7 +170,7 @@ export const ReasonsSection: React.FC = () => {
         </div>
 
         {/* Flip All / Reset Cards Controls at Bottom of Grid */}
-        <div className="mt-5 grid grid-cols-2 gap-3">
+        <div className="mt-4 grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={handleFlipAll}

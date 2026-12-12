@@ -257,7 +257,7 @@ export const ChampagneBar: React.FC<ChampagneBarProps> = ({
   return (
     <section
       id="champagne-bar"
-      className="relative z-10 min-h-screen w-full bg-[#3B2316] text-[#FFFBEB]"
+      className="relative z-10 min-h-screen w-full bg-[#2A180F] text-[#FFFBEB]"
     >
       <div className="mx-auto flex min-h-screen w-full max-w-[430px] flex-col justify-between px-5 py-8">
         <div>

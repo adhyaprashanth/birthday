@@ -12,7 +12,7 @@ export const SpotifySection: React.FC = () => {
   return (
     <section
       id="spotify-section"
-      className="relative z-10 w-full border-b-2 border-[#111111] bg-[#16A34A] text-[#111111]"
+      className="relative z-10 w-full border-b-[2.5px] border-[#111111] bg-[#0B3B1E] text-[#111111]"
     >
       <div className="mx-auto flex w-full max-w-[430px] flex-col px-4 py-8">
         {/* Editorial Pop Header */}
@@ -57,10 +57,10 @@ export const SpotifySection: React.FC = () => {
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
 
-        {/* Next Section Link -> Cake & Voice Note */}
+        {/* Next Section Link -> Letter */}
         <div className="mt-7 text-center">
           <a
-            href="#cake-voice-section"
+            href="#letter-section"
             className="brutal-border inline-block bg-[#FACC15] px-4 py-1.5 font-archivo text-[11px] tracking-wider uppercase text-[#111111] brutal-shadow-sm transition hover:bg-[#FFFBEB]"
           >
             {scrollPrompt}

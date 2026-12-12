@@ -150,7 +150,7 @@ export const CakeAndVoiceSection: React.FC = () => {
   return (
     <section
       id="cake-voice-section"
-      className="relative z-10 w-full border-b-[2.5px] border-[#111111] bg-[#FF4D8D] text-[#111111]"
+      className="relative z-10 w-full border-b-[2.5px] border-[#111111] bg-[#5E1232] text-[#111111]"
     >
       <div className="mx-auto flex w-full max-w-[430px] flex-col px-4 py-8">
         {/* Section Eyebrow & Title */}

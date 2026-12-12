@@ -194,7 +194,7 @@ export const MostWantedPoster: React.FC<MostWantedPosterProps> = ({
                 {!imgError ? (
                   <img
                     src={CHIRO_CONFIG.mugshot.photoPath}
-                    alt={`${CHIRO_CONFIG.fullName} Mugshot`}
+                    alt={`${CHIRO_CONFIG.nickname} Mugshot`}
                     onError={() => setImgError(true)}
                     className="h-full w-full object-contain object-bottom"
                   />
